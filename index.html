@@ -63,16 +63,21 @@
 
     <!-- Main Display Section -->
     <main class="main-card">
-      <!-- Sync Status Pill -->
-      <div class="sync-banner">
-        <div class="sync-indicator online">
-          <span class="indicator-dot"></span>
-          <span class="indicator-text">DEVICE CLOCK SYNCED</span>
-        </div>
-        <div class="clock-display" id="device-clock" title="Device Wall Clock">
-          00:00:00.000
-        </div>
-      </div>
+      <!-- Primary Action: Start / Stop -->
+      <section class="action-section">
+        <button id="play-btn" class="btn-play">
+          <div class="btn-play-content">
+            <svg id="play-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg id="stop-icon" class="hidden" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+            </svg>
+            <span id="play-btn-text">START METRONOME</span>
+          </div>
+          <span class="shortcut-hint">Press [Space] to toggle</span>
+        </button>
+      </section>
 
       <!-- Visual Cues Container -->
       <section class="visualizer-container" id="visualizer-container">
@@ -173,22 +178,6 @@
         </div>
       </section>
 
-      <!-- Primary Action: Start / Stop -->
-      <section class="action-section">
-        <button id="play-btn" class="btn-play">
-          <div class="btn-play-content">
-            <svg id="play-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-            <svg id="stop-icon" class="hidden" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="6" width="12" height="12" rx="2"></rect>
-            </svg>
-            <span id="play-btn-text">START METRONOME</span>
-          </div>
-          <span class="shortcut-hint">Press [Space] to toggle</span>
-        </button>
-      </section>
-
       <!-- Visual & Audio Options Accordion / Tray -->
       <section class="settings-drawer">
         <button id="drawer-toggle-btn" class="drawer-header" aria-expanded="false">
@@ -197,7 +186,7 @@
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
-            Advanced Options (Strobe, Sound, Latency Calibration)
+            Advanced Options (Strobe, Sound, Sync Status)
           </span>
           <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -205,6 +194,34 @@
         </button>
 
         <div id="drawer-content" class="drawer-content hidden">
+          <!-- Clock Sync Status & Running Timers -->
+          <div class="drawer-diagnostics-group">
+            <div class="sync-banner">
+              <div class="sync-indicator online">
+                <span class="indicator-dot"></span>
+                <span class="indicator-text">DEVICE CLOCK SYNCED</span>
+              </div>
+              <div class="clock-display" id="device-clock" title="Device Wall Clock">
+                00:00:00.000
+              </div>
+            </div>
+
+            <div class="sync-diagnostics">
+              <div class="diag-item">
+                <span class="diag-label">Min. Elapsed</span>
+                <span class="diag-val" id="diag-min-elapsed">00.00s</span>
+              </div>
+              <div class="diag-item">
+                <span class="diag-label">Beat In Min</span>
+                <span class="diag-val" id="diag-beat-in-min">0 / 120</span>
+              </div>
+              <div class="diag-item">
+                <span class="diag-label">Next Downbeat</span>
+                <span class="diag-val accent-val" id="diag-next-min">:00.000</span>
+              </div>
+            </div>
+          </div>
+
           <!-- Strobe Settings -->
           <div class="setting-item">
             <div class="setting-text">
@@ -266,22 +283,6 @@
           </div>
         </div>
       </section>
-
-      <!-- Sync Diagnostics Footer Panel -->
-      <footer class="sync-diagnostics">
-        <div class="diag-item">
-          <span class="diag-label">Min. Elapsed:</span>
-          <span class="diag-val" id="diag-min-elapsed">00.00s</span>
-        </div>
-        <div class="diag-item">
-          <span class="diag-label">Beat In Min:</span>
-          <span class="diag-val" id="diag-beat-in-min">0 / 120</span>
-        </div>
-        <div class="diag-item">
-          <span class="diag-label">Next Downbeat:</span>
-          <span class="diag-val accent-val" id="diag-next-min">:00.000</span>
-        </div>
-      </footer>
     </main>
 
     <!-- Share / QR Code Footer -->

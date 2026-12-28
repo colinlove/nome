@@ -240,11 +240,22 @@ html, body {
 }
 
 /* Sync Banner */
+.drawer-diagnostics-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.4rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--bg-card-border);
+}
+
 .sync-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--bg-secondary);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: var(--bg-card);
   border: 1px solid var(--bg-card-border);
   padding: 0.6rem 0.9rem;
   border-radius: var(--radius-md);
@@ -740,7 +751,7 @@ html, body {
    Play / Stop Action Button
    ========================================================================== */
 .action-section {
-  margin-top: 0.25rem;
+  margin-top: 0;
 }
 
 .btn-play {
@@ -927,15 +938,15 @@ html, body {
 }
 
 /* ==========================================================================
-   Diagnostics Footer
+   Diagnostics Panel (inside Advanced Options)
    ========================================================================== */
 .sync-diagnostics {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--bg-secondary);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  background: var(--bg-card);
   border: 1px solid var(--bg-card-border);
-  padding: 0.6rem 0.9rem;
+  padding: 0.65rem 0.8rem;
   border-radius: var(--radius-md);
   font-size: 0.74rem;
   font-family: var(--font-mono);
@@ -943,7 +954,10 @@ html, body {
 
 .diag-item {
   display: flex;
-  gap: 0.35rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
 }
 
 .diag-label {
